@@ -1,6 +1,5 @@
 git
 vim
-tmux
 tmuxinator
 wget
 gnome-tweaks

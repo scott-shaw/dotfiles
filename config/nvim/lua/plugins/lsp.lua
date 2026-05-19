@@ -10,20 +10,34 @@ return {
 		"williamboman/mason-lspconfig.nvim",
 		config = function()
 			require("mason-lspconfig").setup({
-				ensure_install = {
+				ensure_installed = {
 					"bashls",
-					"black",
 					"clangd",
 					"lemminx",
 					"lua_ls",
 					"marksman",
-					"mypy",
 					"pylsp",
 					"ruff",
-					"shellcheck",
+					"stylua",
+					"yamlls",
+				},
+			})
+		end,
+	},
+	{
+		"WhoIsSethDaniel/mason-tool-installer.nvim",
+		config = function()
+			require("mason-tool-installer").setup({
+				ensure_installed = {
+					"black",
+					"mypy",
+					"ruff",
 					"shfmt",
 					"stylua",
+					"yamlfmt",
 				},
+				auto_update = true,
+				run_on_start = true,
 			})
 		end,
 	},
@@ -92,6 +106,10 @@ return {
 			-- Bash
 			vim.lsp.config("bashls", {})
 			vim.lsp.enable({ "bashls" })
+
+			-- Yml
+			vim.lsp.config("yamlls", {})
+			vim.lsp.enable({ "yamlls" })
 		end,
 	},
 	-- Conform: Formatter
@@ -113,6 +131,7 @@ return {
 				python = { "black", "ruff_organize_imports", "ruff_format" },
 				sh = { "shfmt" },
 				bash = { "shfmt" },
+				yaml = { "yamlfmt" },
 			},
 
 			formatters = {

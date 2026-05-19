@@ -247,6 +247,29 @@ icat_dir() {
 	done
 }
 
+pyenv() {
+    # Default name to '.venv' if no argument is provided
+    local VENV_NAME=${1:-.venv}
+
+    # Create the virtual environment
+    if python3.10 -m venv "$VENV_NAME"; then
+        echo "Successfully created virtual environment: $VENV_NAME"
+        # Activate the environment
+        source "$VENV_NAME/bin/activate"
+    else
+        echo "Error: Failed to create virtual environment."
+        return 1
+    fi
+}
+
+wt_add() {
+	local branch_name="$1"
+    local target_path="$2"
+	echo "Creating worktree for branch '$branch_name' at '$target_path'..."
+	git worktree add "$target_path" "$branch_name"
+	cp_ext target_path
+}
+
 export EDITOR=nvim
 export GIT_EDITOR=nvim
 alias gext=gnome-extensions-cli
