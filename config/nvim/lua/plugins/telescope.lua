@@ -42,7 +42,7 @@ return {
 					"--line-number", -- Show line numbers
 					"--column", -- Show column numbers
 					"--smart-case", -- Smart case search
-					"--no-ignore", -- Don't respect .gitignore and other ignore files
+					-- "--no-ignore", -- Don't respect .gitignore and other ignore files
 					-- "--unrestricted", -- Don't respect .gitignore and other ignore files
 
 					-- Exclude some patterns from search

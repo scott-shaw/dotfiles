@@ -34,6 +34,12 @@ return {
 						cond = require("tmux-status").show,
 					},
 				},
+				lualine_c = {
+					{
+						"filename",
+						path = 2,
+					}
+				},
 				lualine_x = {
 					-- {
 					-- 	"datetime",

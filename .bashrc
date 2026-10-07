@@ -2,34 +2,13 @@
 # ==============================================================================
 # Shell Configuration
 # ==============================================================================
-# Entry point that loads all modules
-#
-# Usage: Add to ~/.bashrc:
-#   source /path/to/bdai/projects/_experimental/sh/bashrc.sh
-#
-# Modules (tab-complete by prefix):
-#   gpu-*       GPU/CUDA management
-#   git-*       Git helpers
-#   sys-*       System info & monitoring
-#   vid-*       Video/media processing
-#   (none)      Basic aliases
-# ==============================================================================
 
 # Get the directory where this script lives
 SHELL_DIR="${BASH_SOURCE[0]%/*}"
 MODULES_DIR="$SHELL_DIR/bashrc_modules"
 
-# Source a module if it exists
-_load_module() {
-    local module="$MODULES_DIR/$1"
-    [[ -f "$module" ]] && source "$module"
-}
-
-# Load all modules
-_load_module "aliases.sh"
-_load_module "git.sh"
-_load_module "media.sh"
-_load_module "system.sh"
+# Load every module in bashrc_modules/ (see 'bashrc-modules --help')
+source "$HOME/bashrc_modules/init.sh"
 
 # NEW BASH HISTORY
 HISTSIZE=9000

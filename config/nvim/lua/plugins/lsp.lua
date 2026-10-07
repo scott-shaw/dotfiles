@@ -119,7 +119,7 @@ return {
 			{
 				"<C-l>",
 				function()
-					require("conform").format({ lsp_fallback = true })
+					require("conform").format({ timeout_ms = 3000, lsp_fallback = true })
 				end,
 				mode = { "n", "v" },
 				desc = "Format file or range",
