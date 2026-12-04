@@ -174,5 +174,7 @@ map("n", "<C-g>", ":Neogen<CR>", "Generate docstring template")
 map("n", "<leader>w", "<leader>wt", "open wiki in new tab")
 
 -- Markdown
-map('n', '<leader>x', function() vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes('viwgsb', true, false, true), 'm', false) end, "Toggle bold on current word")
+map("n", "<leader>x", function() vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes('viwgsb', true, false, true), 'm', false) end, "Toggle bold on current word")
 
+--File Compare
+map("n", "c", ":FileCompareOpen<CR>", "Compare a file between two git branches")
